@@ -1,0 +1,155 @@
+/*
+# Test the Server API
+*/
+@host http://localhost:8080
+###
+# @name events
+GET /api/events
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 5896
+etag: W/"1708-vwDwABH5Zrzikvnbjkh1KbIcq1Y"
+date: Thu, 17 Apr 2025 14:56:07 GMT
+connection: close
+###
+# @ref events
+# @name event
+GET /api/events/{{events[events.length - 1]._id}}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 250
+etag: W/"fa-grNqRtBsU8rNe+7fvW2IphONZFY"
+date: Thu, 17 Apr 2025 14:54:31 GMT
+connection: close
+###
+# @name playtestevents
+GET /api/events?category=Playtest
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 1422
+etag: W/"58e-98ivMW5OVl00izdLEjtFo5FFNRE"
+date: Thu, 17 Apr 2025 14:54:37 GMT
+connection: close
+###
+# @ref events
+# @name deleteevent
+DELETE /api/events/{{events[events.length - 1]._id}}
+
+HTTP/1.1 204  - No Content
+x-powered-by: Express
+access-control-allow-origin: *
+date: Thu, 17 Apr 2025 14:54:49 GMT
+connection: close
+###
+# @createevent
+POST /api/events
+Content-Type: application/json
+
+{
+    "name": "Created Event",
+    "date": "2025-04-16T23:00:00",
+    "location": "Sample Location",
+    "category" : "Announcements",
+    "description": "Testing creating a document",
+    "attendees": 0
+}
+
+HTTP/1.1 201  - Created
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 200
+etag: W/"c8-CD/XtyQFn7Ia18ZxbpdhJ68VsMo"
+date: Thu, 17 Apr 2025 14:54:57 GMT
+connection: close
+###
+# @ref events
+# @replaceevent
+PUT /api/events/{{events[0]._id}}
+Content-Type: application/json
+
+{
+    "name": "Replaced Event",
+    "date": "2025-04-16T24:00:00",
+    "location": "Sample Location",
+    "category" : "Announcements",
+    "description": "Testing replacing a document",
+    "attendees": 0
+}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 202
+etag: W/"ca-mutaArWaskPCLCmf0R7nHg8mFLE"
+date: Thu, 17 Apr 2025 14:57:49 GMT
+connection: close
+###
+# @ref events
+# @modifyevent
+PATCH /api/events/{{events[events.length - 1]._id}}
+Content-Type: application/json
+
+{
+    "name": "Modified Event"
+}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 25
+etag: W/"19-SggnCXlvBrcUEAnlQXqHfBfTsI8"
+date: Thu, 17 Apr 2025 14:56:51 GMT
+connection: close
+###
+# @ref events
+# @name rsvp
+POST /api/events/{{events[0]._id}}/rsvp
+###
+# @ref events
+# @name cancelrsvp
+POST /api/events/{{events[0]._id}}/cancelrsvp
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 315
+etag: W/"13b-3r1HS6WrqbzTJsH75HeDky36FtI"
+date: Thu, 17 Apr 2025 14:57:20 GMT
+connection: close
+###
+# @name searchonly
+GET /api/events?q=Report
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 2559
+etag: W/"9ff-kCAjfm/51p0Nju5jXyZdo71r39o"
+date: Wed, 30 Apr 2025 14:34:52 GMT
+connection: close
+###
+# @name searchandfilter
+GET /api/events?category=Playtest&q=Time Toad
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 292
+etag: W/"124-kSuD/5/gsoR3XbQ/T8Q48wBIBKM"
+date: Wed, 30 Apr 2025 14:35:02 GMT
+connection: close
